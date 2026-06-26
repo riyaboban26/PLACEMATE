@@ -1,0 +1,250 @@
+{% extends 'admin_panel/admin_base.html' %}
+
+{% block title %}
+Download Reports
+{% endblock %}
+
+{% block admin_content %}
+
+<div class="container-fluid">
+
+    <!-- Heading -->
+
+    <div class="mb-4">
+
+        <h2 class="fw-bold">
+            Download Placement Reports 
+        </h2>
+
+        <p class="text-muted">
+            Filter data and export CSV reports
+        </p>
+
+    </div>
+
+    <!-- Filter Card -->
+
+    <div class="card shadow-sm border-0 rounded-4 mb-4">
+
+        <div class="card-body p-4">
+
+            <form method="GET">
+
+                <div class="row g-3">
+
+                    <!-- Status -->
+
+                    <div class="col-md-4">
+
+                        <label class="form-label fw-semibold">
+
+                            Status
+
+                        </label>
+
+                        <select name="status"
+                                class="form-select">
+
+                            <option value="">
+                                All Status
+                            </option>
+
+                            {% for status in statuses %}
+
+                            <option value="{{ status.name }}">
+
+                                {{ status.name }}
+
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <!-- Department -->
+
+                    <div class="col-md-4">
+
+                        <label class="form-label fw-semibold">
+
+                            Department
+
+                        </label>
+
+                        <select name="department"
+                                class="form-select">
+
+                            <option value="">
+                                All Departments
+                            </option>
+
+                            {% for department in departments %}
+
+                            <option value="{{ department.name }}">
+
+                                {{ department.name }}
+
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <!-- Company -->
+
+                    <div class="col-md-4">
+
+                        <label class="form-label fw-semibold">
+
+                            Company
+
+                        </label>
+
+                        <select name="company"
+                                class="form-select">
+
+                            <option value="">
+                                All Companies
+                            </option>
+
+                            {% for company in companies %}
+
+                            <option value="{{ company.name }}">
+
+                                {{ company.name }}
+
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <!-- Buttons -->
+
+                <div class="mt-4 d-flex gap-3">
+
+                    <button class="btn btn-primary">
+
+                        Apply Filters
+
+                    </button>
+
+                    <a href="{% url 'export_csv' %}?status={{ request.GET.status }}&department={{ request.GET.department }}&company={{ request.GET.company }}"
+                       class="btn btn-success">
+
+                        Download CSV
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- Preview Table -->
+
+    <div class="card shadow-sm border-0 rounded-4">
+
+        <div class="card-body p-4">
+
+            <h4 class="fw-bold mb-4">
+
+                Report Preview
+
+            </h4>
+
+            <div class="table-responsive">
+
+                <table class="table align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+
+                            <th>Student</th>
+                            <th>Department</th>
+                            <th>Company</th>
+                            <th>Role</th>
+                            <th>Status</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for application in applications %}
+
+                        <tr>
+
+                            <td>
+
+                                {{ application.student.user.first_name }}
+
+                            </td>
+
+                            <td>
+
+                                {{ application.student.department.name }}
+
+                            </td>
+
+                            <td>
+
+                                {{ application.drive.company.name }}
+
+                            </td>
+
+                            <td>
+
+                                {{ application.drive.role }}
+
+                            </td>
+
+                            <td>
+
+                                {{ application.status.name }}
+
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="5"
+                                class="text-center text-muted py-4">
+
+                                No data found
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,180 @@
+{% extends 'students/student_base.html' %}
+
+{% block title %}
+Edit Profile
+{% endblock %}
+
+{% block student_content %}
+
+<div class="container-fluid py-4">
+
+    <!-- Heading -->
+
+    <div class="mb-4">
+
+        <h2 class="fw-bold">
+            Edit Profile 
+        </h2>
+
+        <p class="text-muted">
+            Update your academic details and resume
+        </p>
+
+    </div>
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm border-0 rounded-4">
+
+                <div class="card-body p-5">
+
+                    <form method="POST"
+                          enctype="multipart/form-data">
+
+                        {% csrf_token %}
+
+                        <div class="row g-4">
+
+                            <!-- Department -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label fw-semibold">
+
+                                    Department
+
+                                </label>
+
+                                {{ form.department }}
+
+                            </div>
+
+                            <!-- CGPA -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label fw-semibold">
+
+                                    CGPA
+
+                                </label>
+
+                                {{ form.cgpa }}
+
+                            </div>
+
+                            <!-- Phone -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label fw-semibold">
+
+                                    Phone Number
+
+                                </label>
+
+                                {{ form.phone }}
+
+                            </div>
+
+                            <!-- Resume -->
+
+                            <div class="col-md-6">
+
+                                <label class="form-label fw-semibold">
+
+                                    Upload Resume
+
+                                </label>
+
+                                {{ form.resume }}
+
+                            </div>
+
+                            <!-- Skills -->
+
+                            <div class="col-12">
+
+                                <label class="form-label fw-semibold">
+
+                                    Skills
+
+                                </label>
+
+                                {{ form.skills }}
+
+                            </div>
+
+                        </div>
+
+                        <!-- Current Resume -->
+
+                        {% if request.user.studentprofile.resume %}
+
+                        <div class="alert alert-light border mt-4">
+
+                            <div class="d-flex
+                                        justify-content-between
+                                        align-items-center">
+
+                                <div>
+
+                                    <strong>
+                                        Current Resume Uploaded
+                                    </strong>
+
+                                </div>
+
+                                <a href="{{ request.user.studentprofile.resume.url }}"
+                                   target="_blank"
+                                   class="btn btn-outline-primary btn-sm">
+
+                                    <i class="bi bi-file-earmark-pdf"></i>
+
+                                    View Resume
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                        {% endif %}
+
+                        <!-- Buttons -->
+
+                        <div class="mt-4 d-flex gap-3">
+
+                            <button type="submit"
+                                    class="btn btn-primary px-4">
+
+                                <i class="bi bi-check-circle"></i>
+
+                                Update Profile
+
+                            </button>
+
+                            <a href="{% url 'profile' %}"
+                               class="btn btn-outline-secondary">
+
+                                Cancel
+
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

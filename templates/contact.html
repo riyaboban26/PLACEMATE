@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Contact
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+
+        <h1 class="fw-bold text-primary">
+            Contact Us
+        </h1>
+
+        <p class="text-muted">
+            Placement Office Support
+        </p>
+
+    </div>
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm border-0 rounded-4">
+
+                <div class="card-body p-5">
+
+                    <form>
+
+                        <div class="mb-3">
+
+                            <label class="form-label fw-semibold">
+
+                                Full Name
+
+                            </label>
+
+                            <input type="text"
+                                   class="form-control">
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label fw-semibold">
+
+                                Email Address
+
+                            </label>
+
+                            <input type="email"
+                                   class="form-control">
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label fw-semibold">
+
+                                Message
+
+                            </label>
+
+                            <textarea class="form-control"
+                                      rows="5"></textarea>
+
+                        </div>
+
+                        <button class="btn btn-primary">
+
+                            Send Message
+
+                        </button>
+
+                    </form>
+
+                    <hr class="my-5">
+
+                    <h5 class="fw-bold">
+
+                        Placement Office
+
+                    </h5>
+
+                    <p class="text-muted mb-1">
+
+                        Email: placement@college.edu
+
+                    </p>
+
+                    <p class="text-muted mb-1">
+
+                        Phone: +91 9876543210
+
+                    </p>
+
+                    <p class="text-muted">
+
+                        Address: College Placement Cell
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

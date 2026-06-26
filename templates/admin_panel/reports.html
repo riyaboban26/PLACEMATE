@@ -1,0 +1,265 @@
+{% extends 'admin_panel/admin_base.html' %}
+
+{% block title %}
+Reports
+{% endblock %}
+
+{% block admin_content %}
+
+<div class="container-fluid">
+
+    <!-- Heading -->
+
+    <div class="mb-4">
+
+        <h2 class="fw-bold">
+            Placement Reports 📊
+        </h2>
+
+        <p class="text-muted">
+            Analytics and placement statistics
+        </p>
+
+    </div>
+
+    <!-- Statistics Cards -->
+
+    <div class="row g-4 mb-5">
+
+        <!-- Total Students -->
+
+        <div class="col-md-3">
+
+            <div class="card shadow-sm border-0 rounded-4">
+
+                <div class="card-body text-center p-4">
+
+                    <h5>Total Students</h5>
+
+                    <h2 class="fw-bold text-primary">
+
+                        {{ total_students }}
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Applications -->
+
+        <div class="col-md-3">
+
+            <div class="card shadow-sm border-0 rounded-4">
+
+                <div class="card-body text-center p-4">
+
+                    <h5>Total Applications</h5>
+
+                    <h2 class="fw-bold text-success">
+
+                        {{ total_applications }}
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Selected -->
+
+        <div class="col-md-3">
+
+            <div class="card shadow-sm border-0 rounded-4">
+
+                <div class="card-body text-center p-4">
+
+                    <h5>Selected Students</h5>
+
+                    <h2 class="fw-bold text-warning">
+
+                        {{ selected_students }}
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Placement Percentage -->
+
+        <div class="col-md-3">
+
+            <div class="card shadow-sm border-0 rounded-4">
+
+                <div class="card-body text-center p-4">
+
+                    <h5>Placement Rate</h5>
+
+                    <h2 class="fw-bold text-danger">
+
+                        {{ placement_percentage }}%
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Department Statistics -->
+
+    <div class="card shadow-sm border-0 rounded-4 mb-5">
+
+        <div class="card-body p-4">
+
+            <h4 class="fw-bold mb-4">
+
+                Department-wise Students
+
+            </h4>
+
+            <div class="table-responsive">
+
+                <table class="table align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+
+                            <th>Department</th>
+                            <th>Total Students</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for department in department_stats %}
+
+                        <tr>
+
+                            <td>
+
+                                {{ department.department__name }}
+
+                            </td>
+
+                            <td>
+
+                                {{ department.total }}
+
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="2"
+                                class="text-center text-muted py-4">
+
+                                No department data available
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Company-wise Hiring -->
+
+    <div class="card shadow-sm border-0 rounded-4">
+
+        <div class="card-body p-4">
+
+            <h4 class="fw-bold mb-4">
+
+                Company-wise Hiring
+
+            </h4>
+
+            <div class="table-responsive">
+
+                <table class="table align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+
+                            <th>Company</th>
+                            <th>Selected Students</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for company in company_stats %}
+
+                        <tr>
+
+                            <td>
+
+                                {{ company.drive__company__name }}
+
+                            </td>
+
+                            <td>
+
+                                {{ company.total }}
+
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="2"
+                                class="text-center text-muted py-4">
+
+                                No hiring data available
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

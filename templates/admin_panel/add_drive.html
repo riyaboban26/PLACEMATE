@@ -1,0 +1,39 @@
+{% extends 'admin_panel/admin_base.html' %}
+
+{% block admin_content %}
+
+<div class="container py-5">
+
+    <div class="card shadow p-4">
+
+        <h2 class="mb-4">
+            Add Placement Drive
+        </h2>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ drive_form.as_p }}
+
+            <hr>
+
+            <h5>
+                Eligible Departments
+            </h5>
+
+            {{ department_form.as_p }}
+
+            <button class="btn btn-primary mt-3">
+
+                Create Drive
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

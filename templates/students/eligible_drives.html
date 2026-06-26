@@ -1,0 +1,201 @@
+{% extends 'students/student_base.html' %}
+
+{% block title %}
+Eligible Drives
+{% endblock %}
+
+{% block student_content %}
+
+<div class="container-fluid py-4">
+
+    <div class="mb-4">
+
+        <h2 class="fw-bold">
+            Eligible Placement Drives
+        </h2>
+
+        <p class="text-muted">
+            Apply for drives matching your eligibility
+        </p>
+
+    </div>
+
+    <div class="card shadow-sm border-0 rounded-4">
+
+        <div class="card-body p-4">
+
+            <div class="table-responsive">
+
+                <table class="table align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+
+                            <th>Company</th>
+                            <th>Role</th>
+                            <th>Package</th>
+                            <th>Deadline</th>
+                            <th>Status</th>
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for drive in drives %}
+
+                        <tr>
+
+                            <td>
+
+                                <strong>
+
+                                    {{ drive.company.name }}
+
+                                </strong>
+
+                            </td>
+
+                            <td>
+
+                                {{ drive.role }}
+
+                            </td>
+
+                            <td>
+
+                                {{ drive.package }} LPA
+
+                            </td>
+
+                            <td>
+
+                                {{ drive.deadline }}
+
+                            </td>
+
+                            <!-- STATUS -->
+
+                            <td>
+
+                                {% with found=False %}
+
+                                    {% for application in applications %}
+
+                                        {% if application.drive.id == drive.id %}
+
+                                            {% if application.status.name == 'Applied' %}
+
+                                                <span class="badge bg-primary">
+
+                                                    Applied
+
+                                                </span>
+
+                                            {% elif application.status.name == 'Shortlisted' %}
+
+                                                <span class="badge bg-warning text-dark">
+
+                                                    Shortlisted
+
+                                                </span>
+
+                                            {% elif application.status.name == 'Selected' %}
+
+                                                <span class="badge bg-success">
+
+                                                    Selected
+
+                                                </span>
+
+                                            {% elif application.status.name == 'Rejected' %}
+
+                                                <span class="badge bg-danger">
+
+                                                    Rejected
+
+                                                </span>
+
+                                            {% endif %}
+
+                                        {% endif %}
+
+                                    {% empty %}
+
+                                    {% endfor %}
+
+                                    {% if drive.id not in status_map %}
+
+                                        <span class="badge bg-secondary">
+
+                                            Not Applied
+
+                                        </span>
+
+                                    {% endif %}
+
+                                {% endwith %}
+
+                            </td> 
+
+                            </td>
+
+                            <!-- ACTION -->
+
+                            <td>
+
+                                {% if drive.id in status_map %}
+
+                                    <button class="btn btn-secondary btn-sm"
+                                            disabled>
+
+                                        Already Applied
+
+                                    </button>
+
+                                {% else %}
+
+                                    <a href="{% url 'apply_drive' drive.id %}"
+                                       class="btn btn-primary btn-sm">
+
+                                        Apply
+
+                                    </a>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="6"
+                                class="text-center text-muted py-5">
+
+                                No eligible drives available
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

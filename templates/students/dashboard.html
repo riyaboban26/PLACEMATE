@@ -1,0 +1,217 @@
+{% extends 'students/student_base.html' %}
+
+{% block title %}
+Student Dashboard
+{% endblock %}
+
+{% block student_content %}
+
+<div class="container-fluid">
+
+    <!-- Welcome Section -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold">
+                Welcome, {{ request.user.first_name }} 
+            </h2>
+
+            <p class="text-muted mb-0">
+                Track your placements and opportunities
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Statistics Cards -->
+
+    <div class="row g-4 mb-5">
+
+        <!-- Eligible Drives -->
+
+        <div class="col-md-3">
+
+            <div class="card shadow-sm border-0 rounded-4">
+
+                <div class="card-body text-center p-4">
+
+                    
+                    <h5 class="fw-semibold">
+                        Eligible Drives
+                    </h5>
+
+                    <h2 class="fw-bold text-primary">
+                        {{ eligible_count }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Applied Drives -->
+
+        <div class="col-md-3">
+
+            <div class="card shadow-sm border-0 rounded-4">
+
+                <div class="card-body text-center p-4">
+
+
+                    <h5 class="fw-semibold">
+                        Applied Drives
+                    </h5>
+
+                    <h2 class="fw-bold text-success">
+                        {{ applied_count }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Shortlisted -->
+
+        <div class="col-md-3">
+
+            <div class="card shadow-sm border-0 rounded-4">
+
+                <div class="card-body text-center p-4">
+
+
+                    <h5 class="fw-semibold">
+                        Shortlisted
+                    </h5>
+
+                    <h2 class="fw-bold text-warning">
+                        {{ shortlisted_count }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Selected -->
+
+        <div class="col-md-3">
+
+            <div class="card shadow-sm border-0 rounded-4">
+
+                <div class="card-body text-center p-4">
+
+                    
+
+                    <h5 class="fw-semibold">
+                        Selected
+                    </h5>
+
+                    <h2 class="fw-bold text-danger">
+                        {{ selected_count }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    
+
+    <!-- Latest Drives -->
+
+    <div class="card shadow-sm border-0 rounded-4">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <h4 class="fw-bold mb-0">
+                    Latest Placement Drives
+                </h4>
+
+                <a href="{% url 'eligible_drives' %}"
+                   class="btn btn-primary btn-sm">
+
+                    View All
+
+                </a>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+                            <th>Company</th>
+                            <th>Role</th>
+                            <th>Package</th>
+                            <th>Deadline</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for drive in latest_drives %}
+
+                        <tr>
+
+                            <td class="fw-semibold">
+                                {{ drive.company.name }}
+                            </td>
+
+                            <td>
+                                {{ drive.role }}
+                            </td>
+
+                            <td>
+                                {{ drive.package }} LPA
+                            </td>
+
+                            <td>
+                                {{ drive.deadline }}
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="4"
+                                class="text-center text-muted py-4">
+
+                                No placement drives available
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% endblock %}

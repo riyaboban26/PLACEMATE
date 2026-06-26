@@ -1,0 +1,288 @@
+{% extends 'admin_panel/admin_base.html' %}
+
+{% block title %}
+Students
+{% endblock %}
+
+{% block admin_content %}
+
+<div class="container-fluid py-4">
+
+    <!-- Header -->
+
+    <div class="d-flex justify-content-between
+                align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold">
+                Students 
+            </h2>
+
+            <p class="text-muted mb-0">
+                Manage registered students and resumes
+            </p>
+
+        </div>
+
+        <!-- Search -->
+
+        <form method="GET"
+              class="d-flex">
+
+            <input type="text"
+                   name="q"
+                   value="{{ request.GET.q }}"
+                   class="form-control me-2"
+                   placeholder="Search student">
+
+            <button class="btn btn-primary">
+
+                <i class="bi bi-search"></i>
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Table Card -->
+
+    <div class="card border-0 shadow-sm rounded-4">
+
+        <div class="card-body p-4">
+
+            <div class="table-responsive">
+
+                <table class="table align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+
+                            <th>#</th>
+                            <th>Student</th>
+                            <th>Department</th>
+                            <th>CGPA</th>
+                            <th>Skills</th>
+                            <th>Resume</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for student in students %}
+
+                        <tr>
+
+                            <!-- Serial -->
+
+                            <td class="fw-semibold">
+
+                                {{ forloop.counter }}
+
+                            </td>
+
+                            <!-- Student Info -->
+
+                            <td>
+
+                                <div class="d-flex align-items-center">
+
+                                    <!-- Avatar -->
+
+                                    <div class="bg-primary text-white
+                                                rounded-circle d-flex
+                                                align-items-center
+                                                justify-content-center me-3"
+                                         style="width: 45px;
+                                                height: 45px;">
+
+                                        <i class="bi bi-person-fill"></i>
+
+                                    </div>
+
+                                    <!-- Name -->
+
+                                    <div>
+
+                                        <div class="fw-semibold">
+
+                                            {{ student.user.first_name }}
+
+                                        </div>
+
+                                        <small class="text-muted">
+
+                                            {{ student.user.email }}
+
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+                            <!-- Department -->
+
+                            <td>
+
+                                {{ student.department.name }}
+
+                            </td>
+
+                            <!-- CGPA -->
+
+                            <td>
+
+                                {% if student.cgpa >= 8 %}
+
+                                    <span class="badge bg-success">
+
+                                        {{ student.cgpa }}
+
+                                    </span>
+
+                                {% elif student.cgpa >= 6 %}
+
+                                    <span class="badge bg-warning text-dark">
+
+                                        {{ student.cgpa }}
+
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-danger">
+
+                                        {{ student.cgpa }}
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <!-- Skills -->
+
+                            <td>
+
+                                <small>
+
+                                    {{ student.skills|truncatechars:40 }}
+
+                                </small>
+
+                            </td>
+
+                            <!-- Resume -->
+
+                            <td>
+
+                                {% if student.resume %}
+
+                                <a href="{{ student.resume.url }}"
+                                   target="_blank"
+                                   class="btn btn-sm btn-outline-primary">
+
+                                    <i class="bi bi-file-earmark-pdf"></i>
+
+                                    Resume
+
+                                </a>
+
+                                {% else %}
+
+                                <span class="text-muted">
+
+                                    No Resume
+
+                                </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="6"
+                                class="text-center text-muted py-5">
+
+                                No students found
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- Pagination -->
+
+            <nav class="mt-4">
+
+                <ul class="pagination justify-content-center">
+
+                    {% if students.has_previous %}
+
+                    <li class="page-item">
+
+                        <a class="page-link"
+                           href="?page={{ students.previous_page_number }}">
+
+                            Previous
+
+                        </a>
+
+                    </li>
+
+                    {% endif %}
+
+                    <li class="page-item active">
+
+                        <span class="page-link">
+
+                            {{ students.number }}
+
+                        </span>
+
+                    </li>
+
+                    {% if students.has_next %}
+
+                    <li class="page-item">
+
+                        <a class="page-link"
+                           href="?page={{ students.next_page_number }}">
+
+                            Next
+
+                        </a>
+
+                    </li>
+
+                    {% endif %}
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

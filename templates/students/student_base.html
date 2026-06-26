@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="d-flex">
+
+    <!-- Sidebar -->
+
+    <div class="bg-dark text-white p-3 vh-100"
+         style="width: 250px;">
+
+        <h3 class="mb-4">PLACEMATE</h3>
+
+        <ul class="nav flex-column">
+
+            <li class="nav-item mb-2">
+
+                <a class="nav-link text-white"
+                   href="{% url 'student_dashboard' %}">
+
+                    <i class="bi bi-grid"></i>
+                    Dashboard
+
+                </a>
+
+            </li>
+
+            <li class="nav-item mb-2">
+
+                <a class="nav-link text-white"
+                   href="{% url 'profile' %}">
+
+                    <i class="bi bi-person"></i>
+                    My Profile
+
+                </a>
+
+            </li>
+
+            <li class="nav-item mb-2">
+
+                <a class="nav-link text-white"
+                   href="{% url 'edit_profile' %}">
+
+                    <i class="bi bi-upload"></i>
+                    Edit Profile / Resume
+
+                </a>
+
+            </li>
+            <li class="nav-item mb-2">
+
+                <a class="nav-link text-white" href="{% url 'notifications' %}">
+
+                    <i class="bi bi-bell"></i>
+
+                        Notifications
+
+                        {% if unread_count > 0 %}
+
+                        <span class="badge bg-danger">
+
+                             {{ unread_count }}
+
+                        </span>
+
+                        {% endif %}
+
+                </a>
+
+            </li>
+
+            <li class="nav-item mb-2">
+
+                <a class="nav-link text-white"
+                   href="{% url 'eligible_drives' %}">
+
+                    <i class="bi bi-briefcase"></i>
+                    Eligible Drives
+
+                </a>
+
+            </li>
+
+            <li class="nav-item mb-2">
+
+                <a class="nav-link text-white"
+                   href="{% url 'logout' %}">
+
+                    <i class="bi bi-box-arrow-right"></i>
+                    Logout
+
+                </a>
+
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- Main Content -->
+
+    <div class="p-4 w-100">
+
+        {% block student_content %}
+
+        {% endblock %}
+
+    </div>
+
+</div>
+
+<script>
+
+    // Prevent backward navigation
+    history.pushState(null, null, location.href);
+
+    window.onpopstate = function () {
+
+        history.go(1);
+
+    };
+
+</script>
+
+{% endblock %}
